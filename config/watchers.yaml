@@ -1,0 +1,26 @@
+# Consulting career / deadline pages. A content change emits a WatcherEvent that goes
+# straight to the digest (never scored). First fetch is a silent baseline.
+#
+# Not watchable with plain HTTP (checked 2026-12-12) and therefore NOT listed:
+#   McKinsey (connection timeout), BCG (403), Roland Berger (406), Arthur D. Little (403),
+#   Alvarez & Marsal (403), L.E.K. (403), OC&C (403), Simon-Kucher (403),
+#   Strategy& India (403). Check these manually; tier-2 deadlines cluster in January.
+watchers:
+  - label: Bain - Students
+    url: https://www.bain.com/careers/work-with-us/students/
+  - label: Bain - Internships & programs
+    url: https://www.bain.com/careers/work-with-us/internships-programs/
+  - label: Kearney - Students
+    url: https://www.kearney.com/careers/students
+  - label: Kearney - Careers
+    url: https://www.kearney.com/careers
+  - label: Oliver Wyman - Careers
+    url: https://www.oliverwyman.com/careers.html
+  - label: EY India - Careers
+    url: https://www.ey.com/en_in/careers
+  - label: Accenture India - Students
+    url: https://www.accenture.com/in-en/careers/local/students
+  - label: Deloitte India - Careers
+    url: https://www.deloitte.com/in/en/careers.html
+  - label: Deloitte India - Student career aspirants
+    url: https://www.deloitte.com/in/en/careers/explore-your-fit/students/advisory-for-career-aspirants.html

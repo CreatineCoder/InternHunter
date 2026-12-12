@@ -1,0 +1,84 @@
+http:
+  timeout_seconds: 20
+  max_retries: 4
+  default_min_interval_seconds: 1.0
+  per_host_min_interval_seconds:
+    unstop.com: 1.5
+    www.workatastartup.com: 1.0
+    www.linkedin.com: 3.0
+    internshala.com: 2.0
+    boards-api.greenhouse.io: 0.3
+    api.lever.co: 0.3
+    api.ashbyhq.com: 0.3
+    apply.workable.com: 0.5
+    api.smartrecruiters.com: 0.5
+
+dedupe:
+  fuzzy_title_threshold: 88
+
+sources:
+  unstop:
+    enabled: true
+    max_pages: 3
+    per_page: 30
+    opportunity_types: [internships, jobs]
+    include_competitions: false
+    keywords: [product, analyst, growth, strategy, founder's office, marketing]
+
+  yc:
+    enabled: true
+    # workatastartup.com returns HTTP 406 to non-browser clients; we read the public
+    # ycombinator.com/jobs role x location pages instead. Role filtering is in the filter stage.
+    roles: [product-manager, operations, marketing, sales-manager, science]
+    locations: [india, remote]
+    max_company_lookups: 30   # team_size enrichment from company pages
+
+  ats:
+    enabled: true
+    prefilter_intern: true    # keep only postings with an intern signal (boards are huge)
+    retire_after_404s: 5
+    hot_window_days: 30
+    warm_interval_hours: 24
+    cold_interval_hours: 168
+    max_slugs_per_run: 400
+    time_budget_seconds: 360
+
+  linkedin_guest:
+    enabled: true
+    backend: guest            # guest | jobspy
+    page_size: 10             # endpoint returns 10 cards per page (verified 2026-12-12)
+    jobspy_sites: [linkedin, indeed]
+    jobspy_results: 30
+    geo_ids:
+      india: 102713980
+    f_TPR: r604800            # past week
+    max_pages: 4
+    intern_keyword_suffix: intern
+    under_10_applicants_pass: true
+    company_ids: []           # optional f_C pass; may stay empty
+
+  internshala:
+    enabled: true
+    max_pages: 3
+    categories: [product-management, business-analytics, marketing, strategy, analytics, operations]
+
+  gmail_alerts:
+    enabled: true             # skips cleanly when GMAIL_* env vars are absent
+    label: job-alerts
+    max_messages: 100
+
+  watchers:
+    enabled: true
+
+delivery:
+  # Secrets never live here. Email needs env SMTP_USER, SMTP_PASSWORD (Gmail app password),
+  # DIGEST_EMAIL_TO. Telegram needs env TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
+  # A channel whose env vars are missing is skipped with a log line.
+  email:
+    enabled: true
+    smtp_host: smtp.gmail.com
+    smtp_port: 465
+  telegram:
+    enabled: true
+  borderline_cap: 10
+  history_days: 30          # cross-run fuzzy dedupe window

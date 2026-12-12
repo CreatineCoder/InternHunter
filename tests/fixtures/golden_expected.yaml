@@ -1,0 +1,69 @@
+# Expected output of processing.process() on golden_postings.yaml. Derived by hand
+# from weights.yaml / filters.yaml before the first run.
+survivors:
+  - id: "ats:greenhouse:kitepay:11"
+    score: 103
+    apply_url: "https://boards.greenhouse.io/kitepay/jobs/11"
+    merged: ["ats:greenhouse:kitepay:11", "linkedin:101", "unstop:201"]
+    reasons: ["+25 role family: product_mgmt", "+20 intern/trainee in title", "+15 batch 2028 mentioned", "+15 under 10 applicants (9)", "+10 direct ATS link", "+10 posted within 48h", "+8 sector match: fintech"]
+  - id: "ats:lever:lumenpay:1"
+    score: 95
+    reasons: ["+25 role family: strategy", "+20 intern/trainee in title", "+10 direct ATS link", "+40 target company"]
+  - id: "unstop:501"
+    score: 93
+    reasons: ["+25 role family: product_mgmt", "+20 intern/trainee in title", "+15 batch 2028 mentioned", "+15 under 10 applicants (0)", "+10 posted within 48h", "+8 sector match: edtech"]
+  - id: "yc:301"
+    score: 68
+    reasons: ["+25 role family: growth", "+20 intern/trainee in title", "+10 YC company (S24)", "+8 sector match: consumer", "+5 team size in band (25)"]
+  - id: "internshala:601"
+    score: 55
+    reasons: ["+25 role family: strategy", "+20 intern/trainee in title", "+10 posted within 48h"]
+  - id: "internshala:401"
+    score: 45
+    merged: ["internshala:401", "linkedin:402"]
+    reasons: ["+25 role family: growth", "+20 intern/trainee in title"]
+  - id: "linkedin:602"
+    score: 45
+    reasons: ["+25 role family: product_analyst", "+20 intern/trainee in title"]
+  - id: "unstop:603"
+    score: 45
+    reasons: ["+25 role family: product_analyst", "+20 intern/trainee in title"]
+  - id: "linkedin:607"
+    score: 45
+    reasons: ["+25 role family: product_mgmt", "+20 intern/trainee in title"]
+  - id: "internshala:604"
+    score: 30
+    reasons: ["+20 intern/trainee in title", "+10 posted within 48h"]
+  - id: "unstop:606"
+    score: 25
+    reasons: ["+25 role family: growth", "+20 intern/trainee in title", "-20 mass hiring signal"]
+  - id: "internshala:605"
+    score: 15
+    reasons: ["+25 role family: product_analyst", "+20 intern/trainee in title", "-30 unpaid"]
+rejected:
+  "linkedin:701": "title blocklist: software engineer"
+  "unstop:702": "title blocklist: sde"
+  "internshala:703": "title blocklist: backend"
+  "linkedin:704": "title blocklist: frontend"
+  "yc:705": "title blocklist: devops"
+  "linkedin:801": "seniority: senior"
+  "yc:802": "seniority: head of"
+  "unstop:803": "seniority: lead"
+  "linkedin:804": "seniority: manager"
+  "linkedin:901": "company blocklist: staffing"
+  "internshala:902": "company blocklist: manpower"
+  "unstop:903": "company blocklist: recruitment"
+  "linkedin:904": "company blocklist: hr solutions"
+  "linkedin:1001": "too old (20d)"
+  "internshala:1002": "too old (41d)"
+  "yc:1101": "location not allowed: San Francisco, CA, US"
+  "ats:ashby:fogcity:1": "location not allowed: Remote (US)"
+  "linkedin:1201": "no intern signal"
+  "unstop:1202": "no intern signal"
+  "yc:1203": "no intern signal"
+  "linkedin:1301": "experience 3y > 2y"
+  "unstop:1302": "experience 4y > 2y"
+  "internshala:1401": "title blocklist: telecaller"
+  "yc:1402": "yc batch too old: W12"
+already_seen: 1
+merged_away: 3

@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "internfinder"
+version = "0.1.0"
+description = "Single-user, fully automatic internship discovery engine"
+requires-python = ">=3.11"
+dependencies = [
+  "python-jobspy",
+  "httpx",
+  "beautifulsoup4",
+  "lxml",
+  "pyyaml",
+  "python-dateutil",
+  "rapidfuzz",
+  "google-api-python-client",
+  "google-auth-oauthlib",
+  "tenacity",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-httpx", "ruff"]
+
+[tool.setuptools.packages.find]
+include = ["internfinder*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+# BLE001: blind excepts are deliberate failure isolation (a dead source never stops a run).
+ignore = ["BLE001", "C408", "SIM103", "SIM115", "PERF102", "RUF059", "UP031"]

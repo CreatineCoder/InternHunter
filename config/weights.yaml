@@ -1,0 +1,16 @@
+role_family_match: 25
+intern_or_trainee: 20
+batch_2028_mentioned: 15
+under_10_applicants: 15
+direct_ats_link: 10
+yc_company: 10
+posted_within_48h: 10
+company_in_targets: 40
+sector_match: 8
+team_size_in_band: 5
+mass_hiring_signal: -20
+unpaid: -30
+digest_top_threshold: 50
+digest_borderline_range: [20, 49]
+# optional explicit target companies (normalized names); may be empty
+targets: []

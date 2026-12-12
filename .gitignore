@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.env
+client_secret*.json
+token.json
+data/*.log
+data/last_digest.txt
+run.log
+# data/state.db IS committed on purpose: it is the state store on free tier.

@@ -1,0 +1,82 @@
+name: internfinder
+
+on:
+  schedule:
+    # 3x daily: 08:00, 14:00, 20:00 IST (cron is UTC)
+    - cron: "30 2,8,14 * * *"
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Run a single source (blank = all enabled)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Dry run (no state written, no delivery)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # to commit data/state.db back
+
+concurrency:
+  group: internfinder
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20   # a hung source can't burn the free-tier budget
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -e .
+
+      - name: Run pipeline
+        env:
+          GMAIL_CLIENT_ID: ${{ secrets.GMAIL_CLIENT_ID }}
+          GMAIL_CLIENT_SECRET: ${{ secrets.GMAIL_CLIENT_SECRET }}
+          GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          DIGEST_EMAIL_TO: ${{ secrets.DIGEST_EMAIL_TO }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PYTHONIOENCODING: utf-8
+        run: |
+          set -o pipefail
+          ARGS=""
+          if [ -n "${{ inputs.only }}" ]; then ARGS="$ARGS --only ${{ inputs.only }}"; fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          python -m internfinder.pipeline $ARGS 2>&1 | tee run.log
+          grep -E "^run [0-9]+" run.log | tail -1 >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Upload run log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: run-log-${{ github.run_id }}
+          path: |
+            run.log
+            data/last_digest.txt
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Commit state
+        if: always() && inputs.dry_run != true
+        run: |
+          git config user.name "internfinder-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/state.db
+          if git diff --cached --quiet; then
+            echo "state unchanged; nothing to commit"
+          else
+            git commit -m "chore(state): update state.db [skip ci]"
+            git pull --rebase --autostash || true
+            git push
+          fi

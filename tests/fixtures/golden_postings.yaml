@@ -1,0 +1,59 @@
+# 40 postings for the Phase 5 golden test. now = 2026-12-12T12:00Z; hours_ago -> posted_at.
+# Companies are fictional.
+history:
+  - {id: "linkedin:900", source: linkedin, title: "Product Intern", company: "Oldnews Labs", location: "Pune", hours_ago: 200}
+hot_companies: [lumenpay]
+postings:
+  # --- real product internship, seen on 3 sources -> one record, ATS link wins ---
+  - {id: "ats:greenhouse:kitepay:11", source: "ats:greenhouse", title: "Product Management Intern", company: "Kitepay", company_slug: kitepay, location: "Bengaluru, India", hours_ago: 30, direct_ats_link: true, url: "https://boards.greenhouse.io/kitepay/jobs/11", apply_url: "https://boards.greenhouse.io/kitepay/jobs/11", description: "Summer internship in our payments product team. Fintech."}
+  - {id: "linkedin:101", source: linkedin, title: "Product Management Internship", company: "Kitepay Technologies Pvt Ltd", location: "Bengaluru, Karnataka, India", hours_ago: 20, applicant_count: 9}
+  - {id: "unstop:201", source: unstop, title: "Product Management Intern", company: "Kitepay Pvt. Ltd.", location: "Bangalore", hours_ago: 40, eligibility_text: "student batches: 2027, 2028", stipend_text: "INR 40000 monthly"}
+  # --- YC growth role ---
+  - {id: "yc:301", source: yc, title: "Growth Intern", company: "Rocketly", location: "Bengaluru, KA, IN / Remote (IN)", is_remote: true, hours_ago: 100, yc_batch: "S24", team_size: 25, description: "Consumer app. Type: Internship"}
+  # --- duplicate across two job boards ---
+  - {id: "internshala:401", source: internshala, title: "Growth Marketing Internship", company: "Bloomly", location: "Mumbai", hours_ago: 72, stipend_text: "₹ 15,000 /month"}
+  - {id: "linkedin:402", source: linkedin, title: "Growth Marketing Intern", company: "Bloomly Private Limited", location: "Mumbai, Maharashtra, India", hours_ago: 60}
+  # --- other keepers ---
+  - {id: "unstop:501", source: unstop, title: "Associate Product Manager Intern", company: "Quillwise", location: "Remote", is_remote: true, hours_ago: 10, applicant_count: 0, eligibility_text: "student batches: 2028", description: "edtech platform"}
+  - {id: "ats:lever:lumenpay:1", source: "ats:lever", title: "Strategy Intern", company: "Lumenpay", company_slug: lumenpay, location: "Gurugram", hours_ago: 150, direct_ats_link: true, url: "https://jobs.lever.co/lumenpay/1"}
+  - {id: "internshala:601", source: internshala, title: "Founder's Office Internship", company: "Nimbus Kart", location: "Delhi", hours_ago: 24}
+  - {id: "linkedin:602", source: linkedin, title: "Business Analyst Intern", company: "Tealeaf Analytics", location: "Hyderabad, Telangana, India", hours_ago: 90}
+  - {id: "unstop:603", source: unstop, title: "Data Analyst Trainee", company: "Orbitstack", location: "Work From Home", is_remote: true, hours_ago: 200}
+  - {id: "internshala:604", source: internshala, title: "Graphic Design Internship", company: "Pixelpot", location: "Chennai", hours_ago: 30}
+  - {id: "internshala:605", source: internshala, title: "Product Analyst Internship", company: "Freeloader Media", location: "Noida", hours_ago: 50, stipend_text: "Unpaid"}
+  - {id: "unstop:606", source: unstop, title: "Growth Intern", company: "Hypefarm", location: "Pune", hours_ago: 80, description: "Multiple openings - 50 interns needed"}
+  - {id: "linkedin:607", source: linkedin, title: "Product Intern", company: "Mystery Co", location: null, hours_ago: 300}
+  # --- SDE roles -> title blocklist ---
+  - {id: "linkedin:701", source: linkedin, title: "Software Engineer Intern", company: "Kitepay", location: "Bengaluru", hours_ago: 10}
+  - {id: "unstop:702", source: unstop, title: "SDE Intern", company: "Codeloom", location: "Pune", hours_ago: 10}
+  - {id: "internshala:703", source: internshala, title: "Backend Development Internship", company: "Stackmill", location: "Remote", hours_ago: 10}
+  - {id: "linkedin:704", source: linkedin, title: "Frontend Developer Intern", company: "Uiloop", location: "Noida", hours_ago: 10}
+  - {id: "yc:705", source: yc, title: "DevOps Intern", company: "Cloudnest", location: "Remote (IN)", hours_ago: 10, yc_batch: "W25"}
+  # --- senior roles -> seniority ---
+  - {id: "linkedin:801", source: linkedin, title: "Senior Product Manager", company: "Kitepay", location: "Bengaluru", hours_ago: 10}
+  - {id: "yc:802", source: yc, title: "Head of Growth", company: "Rocketly", location: "Bengaluru, KA, IN", hours_ago: 10, yc_batch: "S24"}
+  - {id: "unstop:803", source: unstop, title: "Lead Strategy Analyst", company: "Vantage Grid", location: "Mumbai", hours_ago: 10}
+  - {id: "linkedin:804", source: linkedin, title: "Product Manager", company: "Quillwise", location: "Remote", is_remote: true, hours_ago: 10}
+  # --- staffing spam -> company blocklist ---
+  - {id: "linkedin:901", source: linkedin, title: "Business Analyst Intern", company: "TalentBridge Staffing Solutions", location: "Bengaluru", hours_ago: 5}
+  - {id: "internshala:902", source: internshala, title: "Marketing Internship", company: "Apex Manpower Services", location: "Delhi", hours_ago: 5}
+  - {id: "unstop:903", source: unstop, title: "Growth Intern", company: "HireRight Recruitment Agency", location: "Mumbai", hours_ago: 5}
+  - {id: "linkedin:904", source: linkedin, title: "Strategy Intern", company: "Zenith HR Solutions", location: "Pune", hours_ago: 5}
+  # --- too old ---
+  - {id: "linkedin:1001", source: linkedin, title: "Product Management Intern", company: "Staleworks", location: "Mumbai", hours_ago: 500}
+  - {id: "internshala:1002", source: internshala, title: "Growth Internship", company: "Dustbin Labs", location: "Delhi", hours_ago: 1000}
+  # --- foreign location ---
+  - {id: "yc:1101", source: yc, title: "Product Intern", company: "Bayside AI", location: "San Francisco, CA, US", hours_ago: 10, yc_batch: "F26"}
+  - {id: "ats:ashby:fogcity:1", source: "ats:ashby", title: "Growth Intern", company: "Fogcity", location: "Remote (US)", is_remote: true, hours_ago: 10, direct_ats_link: true, url: "https://jobs.ashbyhq.com/fogcity/1"}
+  # --- full-time, no intern signal ---
+  - {id: "linkedin:1201", source: linkedin, title: "Product Analyst", company: "Metricly", location: "Bengaluru", hours_ago: 10, description: "Full time role"}
+  - {id: "unstop:1202", source: unstop, title: "Growth Marketing Associate", company: "Brandly", location: "Mumbai", hours_ago: 10}
+  - {id: "yc:1203", source: yc, title: "Business Operations Associate", company: "Opsly", location: "Bengaluru, KA, IN", hours_ago: 10, yc_batch: "W24"}
+  # --- experience required ---
+  - {id: "linkedin:1301", source: linkedin, title: "Strategy Intern", company: "Hardmode", location: "Mumbai", hours_ago: 10, description: "Requires 3+ years of experience in consulting"}
+  - {id: "unstop:1302", source: unstop, title: "Business Analyst Trainee", company: "Gritline", location: "Pune", hours_ago: 10, description: "Minimum experience: 4 years."}
+  # --- misc rejects ---
+  - {id: "internshala:1401", source: internshala, title: "Telecaller Internship", company: "Callhub", location: "Kolkata", hours_ago: 10}
+  - {id: "yc:1402", source: yc, title: "Product Intern", company: "Antique Inc", location: "Remote (IN)", is_remote: true, hours_ago: 10, yc_batch: "W12"}
+  # --- already delivered in a previous run (fuzzy match against history) ---
+  - {id: "internshala:1501", source: internshala, title: "Product Internship", company: "Oldnews Labs Pvt Ltd", location: "Pune", hours_ago: 10}
