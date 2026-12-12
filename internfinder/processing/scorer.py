@@ -64,6 +64,11 @@ def score(job: JobPosting, w: WeightsConfig, ctx: Context) -> tuple[int, list[st
         add(w.mass_hiring_signal, "mass hiring signal")
     if UNPAID.search(f"{job.stipend_text or ''} {job.description or ''}"):
         add(w.unpaid, "unpaid")
+    # Top is reserved for target roles: an off-family job can reach Borderline at most.
+    if not job.role_family and total >= w.digest_top_threshold:
+        capped = w.digest_top_threshold - 1
+        reasons.append(f"capped {total}->{capped}: no role family match")
+        total = capped
     return total, reasons
 
 

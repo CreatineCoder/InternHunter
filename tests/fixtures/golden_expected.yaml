@@ -31,9 +31,6 @@ survivors:
   - id: "linkedin:607"
     score: 45
     reasons: ["+25 role family: product_mgmt", "+20 intern/trainee in title"]
-  - id: "internshala:604"
-    score: 30
-    reasons: ["+20 intern/trainee in title", "+10 posted within 48h"]
   - id: "unstop:606"
     score: 25
     reasons: ["+25 role family: growth", "+20 intern/trainee in title", "-20 mass hiring signal"]
@@ -41,6 +38,7 @@ survivors:
     score: 15
     reasons: ["+25 role family: product_analyst", "+20 intern/trainee in title", "-30 unpaid"]
 rejected:
+  "internshala:604": "title blocklist: graphic design"
   "linkedin:701": "title blocklist: software engineer"
   "unstop:702": "title blocklist: sde"
   "internshala:703": "title blocklist: backend"

@@ -6,7 +6,10 @@ intern_signals: [intern, internship, trainee, apprentice, summer analyst, summer
 seniority_blocklist: [senior, sr., lead, principal, staff, manager, head of, director, vp, architect]
 # Titles matching these are allowed even if they hit seniority_blocklist (e.g. "Product Manager Intern").
 seniority_exempt_if_intern: [product manager, manager]
-title_blocklist: [software engineer, sde, backend, frontend, devops, sales executive, bdm, telecaller, field sales]
+title_blocklist: [software engineer, sde, backend, frontend, devops, sales executive, bdm, telecaller, field sales,
+                  accounting, accountant, accounts, audit, tax, payroll, legal, lawyer, human resources, hr intern,
+                  recruiter, recruitment, talent acquisition, graphic design, video editor, content writer,
+                  customer support, customer service]
 company_blocklist_keywords: [staffing, manpower, recruitment, consultancy services, hr solutions, placement services]
 yc_min_batch_year: 2018
 team_size_band: [5, 500]
