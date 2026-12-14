@@ -79,6 +79,13 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             cp "$RUNNER_TEMP/state.db" data/state.db
+            # compact with the latest code (a run that started on older code may not have)
+            python -c "from internfinder import db; c = db.connect('data/state.db'); db.compact(c); c.close()"
+            size=$(stat -c%s data/state.db)
+            echo "state.db is $((size / 1048576)) MB"
+            if [ "$size" -gt 95000000 ]; then
+              echo "::error::state.db is over 95 MB even after compaction; not pushing"; exit 1
+            fi
             git add data/state.db
             if git diff --cached --quiet; then
               echo "state unchanged; nothing to commit"; exit 0
