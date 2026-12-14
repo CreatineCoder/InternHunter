@@ -154,6 +154,8 @@ def run(cfg: Config, dry_run: bool = False, only: str | None = None,
             counts["sent"] = ",".join(deliver(d, cfg, errors)) or "none"
     counts["seconds"] = int(time.monotonic() - t0)
     dbm.finish_run(conn, run_id, counts, errors)
+    if not dry_run:
+        dbm.compact(conn)
     if dry_run:  # the run log is the one thing a dry run records on disk
         disk = dbm.connect(cfg.data_dir / "state.db")
         rid = dbm.start_run(disk, True)
