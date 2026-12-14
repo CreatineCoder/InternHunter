@@ -37,6 +37,7 @@ def score(job: JobPosting, w: WeightsConfig, ctx: Context) -> tuple[int, list[st
 
     if job.role_family:
         add(w.role_family_match, f"role family: {job.role_family}")
+        add(w.role_family_bonus.get(job.role_family, 0), f"priority: {job.role_family}")
     if find_kw(job.title, ctx.filters.intern_signals):
         add(w.intern_or_trainee, "intern/trainee in title")
     blob = f"{job.title} {job.eligibility_text or ''} {job.description or ''}"

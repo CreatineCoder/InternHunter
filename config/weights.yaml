@@ -10,6 +10,13 @@ sector_match: 8
 team_size_in_band: 5
 mass_hiring_signal: -20
 unpaid: -30
+# extra points per role family, on top of role_family_match: your priorities
+role_family_bonus:
+  product_mgmt: 20
+  project_mgmt: 10
+  product_analyst: 0
+  growth: 0
+  strategy: 5
 digest_top_threshold: 50
 digest_borderline_range: [20, 49]
 # optional explicit target companies (normalized names); may be empty

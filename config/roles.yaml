@@ -1,4 +1,8 @@
-product_mgmt: [product manager, product management, apm, associate product, product intern, product trainee]
+product_mgmt: [product manager, product management, apm, associate product, product intern, product trainee,
+               product owner, product strategy, product operations, product ops,
+               product associate, product fellow]
+project_mgmt: [project manager, project management, program manager, program management, project coordinator,
+               project coordination, program coordinator, pmo, project associate, program associate]
 product_analyst: [product analyst, business analyst, data analyst, business operations, bizops, analytics]
 growth: [growth, growth marketing, performance marketing, user acquisition, demand generation, growth intern]
 strategy: [strategy, strategic initiatives, founder's office, founders office, chief of staff, consultant, consulting]

@@ -80,5 +80,5 @@ delivery:
     smtp_port: 465
   telegram:
     enabled: true
-  borderline_cap: 10
+  borderline_cap: 20
   history_days: 30          # cross-run fuzzy dedupe window

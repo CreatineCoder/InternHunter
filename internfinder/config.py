@@ -88,6 +88,7 @@ class WeightsConfig:
     digest_top_threshold: int
     digest_borderline_range: list[int]
     targets: list[str] = field(default_factory=list)
+    role_family_bonus: dict[str, int] = field(default_factory=dict)
 
 
 @dataclass
@@ -186,13 +187,21 @@ def load_config(config_dir: Path | None = None, data_dir: Path | None = None) ->
     wt = _load(cdir / "weights.yaml")
     w = "weights.yaml"
     int_keys = [k for k in WeightsConfig.__dataclass_fields__
-                if k not in ("digest_borderline_range", "targets")]
+                if k not in ("digest_borderline_range", "targets", "role_family_bonus")]
     wkw = {k: _req(wt, k, int, w) for k in int_keys}
     rng = _req(wt, "digest_borderline_range", list, w)
     if len(rng) != 2:
         raise ConfigError("weights.yaml.digest_borderline_range: must be [low, high]")
+    bonus = wt.get("role_family_bonus") or {}
+    if not isinstance(bonus, dict) or not all(isinstance(v, int) for v in bonus.values()):
+        raise ConfigError("weights.yaml.role_family_bonus: must map family -> int")
+    unknown = set(bonus) - set(roles)
+    if unknown:
+        raise ConfigError(f"weights.yaml.role_family_bonus: unknown families {sorted(unknown)}"
+                          f" (roles.yaml has {sorted(roles)})")
     weights = WeightsConfig(**wkw, digest_borderline_range=rng,
-                            targets=[t.lower() for t in (wt.get("targets") or [])])
+                            targets=[t.lower() for t in (wt.get("targets") or [])],
+                            role_family_bonus=bonus)
 
     wa = _load(cdir / "watchers.yaml")
     watchers = [WatcherSpec(label=_req(x, "label", str, "watchers.yaml"),

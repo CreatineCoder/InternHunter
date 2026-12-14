@@ -235,3 +235,45 @@ def test_scorer_has_no_network_or_llm_imports():
     src = inspect.getsource(scorer)
     for bad in ("openai", "anthropic", "httpx", "requests", "http"):
         assert f"import {bad}" not in src and f"from {bad}" not in src
+
+
+def test_role_family_priority_bonus(cfg):
+    """Product roles must outrank equally-strong growth/analyst roles (live feedback)."""
+    from datetime import timedelta
+
+    from internfinder.config import load_config
+    from internfinder.models import JobPosting, utcnow
+    from internfinder.processing import process
+    real = load_config(cfg.config_dir)  # the shipped weights, including the bonus
+    assert real.weights.role_family_bonus.get("product_mgmt", 0) > 0
+    now = utcnow()
+
+    def mk(i, title):
+        return JobPosting(id=f"t:{i}", source="t", source_id=str(i), title=title,
+                          company=f"Co{i}", url=f"u{i}", location="Bengaluru",
+                          posted_at=now - timedelta(days=5))
+    res = process([mk(1, "Product Management Intern"), mk(2, "Growth Intern"),
+                   mk(3, "Project Manager Intern"), mk(4, "Product Owner Intern")],
+                  real, now)
+    by = {j.title: j for j in res.ranked}
+    assert by["Product Management Intern"].role_family == "product_mgmt"
+    assert by["Product Owner Intern"].role_family == "product_mgmt"
+    assert by["Project Manager Intern"].role_family == "project_mgmt"
+    assert by["Product Management Intern"].score >= real.weights.digest_top_threshold
+    assert by["Product Management Intern"].score > by["Growth Intern"].score
+    assert any("priority: product_mgmt" in r for r in by["Product Management Intern"].score_reasons)
+
+
+def test_unknown_family_in_bonus_fails_loudly(tmp_path):
+    import shutil
+
+    import pytest
+
+    from internfinder.config import ConfigError, load_config
+    root = __import__("pathlib").Path(__file__).resolve().parent.parent
+    cdir = tmp_path / "config"
+    shutil.copytree(root / "config", cdir)
+    w = cdir / "weights.yaml"
+    w.write_text(w.read_text().replace("product_mgmt: 20", "prodct_mgmt: 20"))
+    with pytest.raises(ConfigError, match="unknown families"):
+        load_config(cdir, tmp_path)

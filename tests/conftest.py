@@ -20,6 +20,8 @@ def cfg(tmp_path):
     c.http.default_min_interval_seconds = 0
     c.http.per_host_min_interval_seconds = {}
     c.http.max_retries = 1
+    # hand-derived expected scores assume base weights; the bonus has its own test
+    c.weights.role_family_bonus = {}
     # tests never touch the network unless a test enables a source and mocks it
     for s in c.sources.values():
         s["enabled"] = False
