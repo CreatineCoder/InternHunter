@@ -79,6 +79,20 @@ python -m internfinder.pipeline --no-send           # store state, skip delivery
 pytest                                              # offline; uses recorded fixtures
 ```
 
+Before pushing code, run `python scripts/preflight.py`. It runs lint, all tests (including
+real-git rehearsals of every way saving `state.db` can fail), the config loader and a size
+check, and ends with `SAFE TO PUSH` or the list of what failed. The `tests` workflow runs the
+same suite on GitHub for every code push.
+
+Notes on Actions:
+- **"Re-run" on an old run reuses that run's old code and workflow.** After pushing a fix,
+  start a new run (*Run workflow*) instead.
+- Don't commit `data/state.db` yourself; it is the bot's file. Use `git add <files>`, not
+  `git add -A`. If you do commit it by accident, the bot's copy still wins on the next run.
+- The database stores only postings that passed the filters (rejected ones are re-filtered
+  each run), descriptions are cut to 300 characters, and rows older than 45 days are pruned.
+  It stays at a few MB, far below GitHub's 100 MB file limit.
+
 `--only` accepts: `unstop, yc, ats, linkedin_guest, internshala, gmail_alerts, watchers`.
 
 ## Reading the digest

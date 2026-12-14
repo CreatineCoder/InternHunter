@@ -184,16 +184,24 @@ KEEP_DAYS = 45  # > max posting age (14d) and dedupe history (30d)
 
 
 def compact(conn: sqlite3.Connection) -> None:
-    """Trim, prune and vacuum so the committed state.db stays far below GitHub's 100 MB cap."""
+    """Trim, prune and vacuum so the committed state.db stays far below GitHub's 100 MB cap.
+    Leaves the file byte-identical when there is nothing to do (no spurious state commits)."""
+    before = conn.total_changes
     conn.execute("UPDATE jobs SET description = substr(description, 1, ?) "
                  "WHERE length(description) > ?", (DESC_KEEP, DESC_KEEP))
-    conn.execute("UPDATE jobs SET description = NULL, score_reasons = NULL "
-                 "WHERE reject_reason IS NOT NULL")
+    # rejected postings are no longer stored; remove ones left by older versions
+    conn.execute("DELETE FROM jobs WHERE reject_reason IS NOT NULL AND id NOT IN "
+                 "(SELECT job_id FROM applied)")
     conn.execute("DELETE FROM jobs WHERE first_seen_at < ? AND id NOT IN "
                  "(SELECT job_id FROM applied)",
                  (_iso(utcnow() - timedelta(days=KEEP_DAYS)),))
-    conn.commit()
-    conn.execute("VACUUM")
+    if conn.total_changes == before:
+        conn.rollback()
+    else:
+        conn.commit()
+    # VACUUM rewrites the whole file; only do it when there is free space to reclaim
+    if conn.execute("PRAGMA freelist_count").fetchone()[0] > 0:
+        conn.execute("VACUUM")
 
 
 def all_jobs(conn: sqlite3.Connection) -> list[JobPosting]:

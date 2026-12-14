@@ -42,11 +42,12 @@ class RateLimiter:
 
     def wait(self, host: str) -> None:
         with self._lock:
-            now = time.monotonic()
             last = self._last.get(host)
             interval = self.interval_for(host)
-            if last is not None and now - last < interval:
-                time.sleep(interval - (now - last))
+            if last is not None:
+                # loop: on Windows sleep() can return a few ms early (coarse timer)
+                while (remaining := interval - (time.monotonic() - last)) > 0:
+                    time.sleep(remaining)
             self._last[host] = time.monotonic()
 
 

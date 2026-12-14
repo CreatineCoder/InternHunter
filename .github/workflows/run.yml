@@ -72,26 +72,6 @@ jobs:
         run: |
           git config user.name "internfinder-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # state.db is binary and can't be merged. The run's copy is the authority:
-          # put it on top of the latest main (which may have new code pushed mid-run).
-          cp data/state.db "$RUNNER_TEMP/state.db"
-          for attempt in 1 2 3; do
-            git fetch origin main
-            git reset --hard origin/main
-            cp "$RUNNER_TEMP/state.db" data/state.db
-            # compact with the latest code (a run that started on older code may not have)
-            python -c "from internfinder import db; c = db.connect('data/state.db'); db.compact(c); c.close()"
-            size=$(stat -c%s data/state.db)
-            echo "state.db is $((size / 1048576)) MB"
-            if [ "$size" -gt 95000000 ]; then
-              echo "::error::state.db is over 95 MB even after compaction; not pushing"; exit 1
-            fi
-            git add data/state.db
-            if git diff --cached --quiet; then
-              echo "state unchanged; nothing to commit"; exit 0
-            fi
-            git commit -m "chore(state): update state.db [skip ci]"
-            if git push origin HEAD:main; then exit 0; fi
-            echo "push raced with another commit; retrying ($attempt)"
-          done
-          exit 1
+          # Copy first: the script resets the checkout, which may rewrite the script itself.
+          cp scripts/commit_state.sh "$RUNNER_TEMP/commit_state.sh"
+          bash "$RUNNER_TEMP/commit_state.sh"

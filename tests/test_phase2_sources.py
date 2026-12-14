@@ -69,9 +69,15 @@ def test_rerun_no_duplicates(cfg, httpx_mock):
                             is_reusable=True)
     httpx_mock.add_response(url=YC_ROLE, text=fixture_text("yc_role.html"), is_reusable=True)
     httpx_mock.add_response(url=YC_CO, text=fixture_text("yc_company.html"), is_reusable=True)
-    pipeline.run(cfg)
-    pipeline.run(cfg)
+    r1 = pipeline.run(cfg)
+    r2 = pipeline.run(cfg)
     conn = dbm.connect(cfg.data_dir / "state.db")
     n = conn.execute("SELECT COUNT(*) FROM jobs").fetchone()[0]
     distinct = conn.execute("SELECT COUNT(DISTINCT id) FROM jobs").fetchone()[0]
-    assert n == distinct == 11
+    # only survivors are stored (rejected postings are re-filtered each run, never stored)
+    assert n == distinct == r1["counts"]["survivors"] > 0
+    assert conn.execute("SELECT COUNT(*) FROM jobs WHERE reject_reason IS NOT NULL"
+                        ).fetchone()[0] == 0
+    # second run: nothing new is delivered, nothing is stored twice
+    assert r2["counts"]["survivors"] == 0 and r2["counts"]["inserted"] == 0
+    assert r2["counts"]["rejected"] == r1["counts"]["rejected"]

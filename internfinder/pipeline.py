@@ -134,9 +134,13 @@ def run(cfg: Config, dry_run: bool = False, only: str | None = None,
     counts.update(merged_away=res.merged_away, already_seen=res.already_seen,
                   rejected=len(res.rejected), survivors=len(res.ranked))
 
-    # store: processed records first (they carry score / reject reason), then every raw id
-    # so later runs recognise all members of a merged group.
-    counts["inserted"] = dbm.insert_jobs(conn, [*res.ranked, *res.rejected, *jobs])
+    # store only what must never be re-delivered: the survivors, plus every raw id folded into
+    # them so later runs recognise all members of a merged group. Rejected postings are NOT
+    # stored: if seen again they are simply re-filtered (and re-rejected) in milliseconds.
+    # This keeps the committed state.db at a few MB instead of growing ~5k rows per run.
+    keep_ids = {i for j in res.ranked for i in (j.merged_ids or [j.id])}
+    counts["inserted"] = dbm.insert_jobs(
+        conn, [*res.ranked, *(j for j in jobs if j.id in keep_ids)])
     counts["new_slugs"] = len(harvester.harvest(conn, jobs))
     dbm.mark_gmail(conn, gmail_ids)
     conn.commit()
