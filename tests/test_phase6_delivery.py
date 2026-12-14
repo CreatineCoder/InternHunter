@@ -146,3 +146,18 @@ def test_only_flag(cfg, httpx_mock):
     httpx_mock.add_response(url=UNSTOP, text=fixture_text("unstop_search.json"))
     r = pipeline.run(cfg, only="unstop", send=False)
     assert r["counts"]["unstop"] > 0
+
+
+def test_email_rejects_address_without_tld(monkeypatch):
+    """Seen live: DIGEST_EMAIL_TO='x@gmail' (missing .com) produced a bounce, not an error."""
+    import pytest
+
+    from internfinder.delivery import email_sender
+    assert email_sender.valid_address("a.b@gmail.com")
+    assert not email_sender.valid_address("devansh@gmail")
+    assert not email_sender.valid_address("devansh gmail.com")
+    monkeypatch.setenv("SMTP_USER", "me@gmail.com")
+    monkeypatch.setenv("SMTP_PASSWORD", "abcd efgh")
+    monkeypatch.setenv("DIGEST_EMAIL_TO", "devansh@gmail")
+    with pytest.raises(ValueError, match="missing '.com'"):
+        email_sender.send(None, "h", 465, smtp_factory=lambda *a, **k: 1 / 0)
