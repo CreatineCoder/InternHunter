@@ -95,6 +95,7 @@ class WeightsConfig:
 class WatcherSpec:
     label: str
     url: str
+    group: str = ""
 
 
 @dataclass
@@ -205,7 +206,8 @@ def load_config(config_dir: Path | None = None, data_dir: Path | None = None) ->
 
     wa = _load(cdir / "watchers.yaml")
     watchers = [WatcherSpec(label=_req(x, "label", str, "watchers.yaml"),
-                            url=_req(x, "url", str, "watchers.yaml"))
+                            url=_req(x, "url", str, "watchers.yaml"),
+                            group=str(x.get("group") or ""))
                 for x in _req(wa, "watchers", list, "watchers.yaml")]
 
     seeds = _load(cdir / "seeds" / "ats_slugs.yaml") or {}

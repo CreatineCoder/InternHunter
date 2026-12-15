@@ -187,3 +187,44 @@ def test_watcher_failure_isolated(cfg, conn, httpx_mock):
     httpx_mock.add_response(url="https://alive.example/", text=PAGE)
     events, errors = watchers.check(cfg, conn)
     assert list(errors) == ["Dead"] and dbm.get_watcher(conn, "https://alive.example/")
+
+
+def test_watcher_ignores_non_hiring_churn(cfg, conn, httpx_mock):
+    """Corporate careers pages rotate stories constantly; only hiring changes alert."""
+    _watch_cfg(cfg)
+    httpx_mock.add_response(url="https://firm.example/students", text=PAGE)
+    churn = PAGE.replace("<h1>Students</h1>", "<h1>Students</h1><p>Read our new CEO letter</p>")
+    httpx_mock.add_response(url="https://firm.example/students", text=churn)
+    watchers.check(cfg, conn)
+    e2, _ = watchers.check(cfg, conn)
+    assert e2 == []
+    # ...but the baseline moved, so a later hiring change diffs against the new page
+    assert "CEO letter" in dbm.get_watcher(conn, "https://firm.example/students")["content_text"]
+
+
+def test_watchers_many_pages_parallel_and_isolated(cfg, conn, httpx_mock):
+    cfg.watchers = [WatcherSpec(f"F{i}", f"https://f{i}.example/careers") for i in range(40)]
+    for i in range(40):
+        if i % 10 == 0:
+            httpx_mock.add_response(url=f"https://f{i}.example/careers", status_code=403)
+        else:
+            httpx_mock.add_response(url=f"https://f{i}.example/careers", text=PAGE)
+    events, errors = watchers.check(cfg, conn)
+    assert events == [] and sorted(errors) == ["F0", "F10", "F20", "F30"]
+    assert dbm.get_watcher(conn, "https://f1.example/careers")
+
+
+def test_firm_list_and_generated_watchers_are_sane():
+    import yaml
+
+    from internfinder.config import load_config
+    root = __import__("pathlib").Path(__file__).resolve().parent.parent
+    firms = yaml.safe_load((root / "config" / "consulting_firms.yaml").read_text(
+        encoding="utf-8"))["firms"]
+    assert len(firms) >= 200
+    assert len({f["name"] for f in firms}) == len(firms)
+    assert all(f.get("domain") and f.get("group") for f in firms)
+    cfg = load_config()
+    urls = [w.url for w in cfg.watchers]
+    assert len(urls) >= 100 and len(urls) == len(set(urls))
+    assert all(u.startswith("https://") for u in urls)

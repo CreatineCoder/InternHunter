@@ -1,0 +1,256 @@
+# Consulting firms to watch. Input to scripts/discover_watchers.py, which finds each firm's
+# careers / students page (honest bot UA, robots.txt respected, no workarounds) and writes
+# config/watchers.yaml. Re-run the script after editing this list.
+#
+# Fields: name, domain (homepage host), group, optional start (an India-specific page to
+# search from instead of the homepage).
+#
+# Groups: mbb | big4 | tier2_global (strategy firms HQ'd abroad with an India office) |
+# specialist_global (sector / function specialists with India offices) | india_strategy |
+# analytics_consulting | pharma_consulting | research_advisory | tech_consulting |
+# econ_risk_advisory | people_advisory | impact_consulting | infra_realestate | finance_advisory
+
+firms:
+  # ---- MBB ----
+  - {name: McKinsey & Company, domain: www.mckinsey.com, group: mbb}
+  - {name: Boston Consulting Group, domain: www.bcg.com, group: mbb}
+  - {name: Bain & Company, domain: www.bain.com, group: mbb}
+
+  # ---- Big 4 + their strategy arms ----
+  - {name: Deloitte India, domain: www.deloitte.com, group: big4, start: "https://www.deloitte.com/in/en/careers.html"}
+  - {name: PwC India, domain: www.pwc.in, group: big4}
+  - {name: EY India, domain: www.ey.com, group: big4, start: "https://www.ey.com/en_in/careers"}
+  - {name: KPMG India, domain: kpmg.com, group: big4, start: "https://kpmg.com/in/en/careers.html"}
+  - {name: Strategy& (PwC), domain: www.strategyand.pwc.com, group: big4}
+  - {name: EY-Parthenon, domain: www.ey.com, group: big4, start: "https://www.ey.com/en_in/services/strategy"}
+
+  # ---- Tier 2 strategy, HQ abroad, India office ----
+  - {name: Kearney, domain: www.kearney.com, group: tier2_global}
+  - {name: Oliver Wyman, domain: www.oliverwyman.com, group: tier2_global}
+  - {name: Roland Berger, domain: www.rolandberger.com, group: tier2_global}
+  - {name: Arthur D. Little, domain: www.adlittle.com, group: tier2_global}
+  - {name: L.E.K. Consulting, domain: www.lek.com, group: tier2_global}
+  - {name: OC&C Strategy Consultants, domain: www.occstrategy.com, group: tier2_global}
+  - {name: Simon-Kucher, domain: www.simon-kucher.com, group: tier2_global}
+  - {name: Alvarez & Marsal, domain: www.alvarezandmarsal.com, group: tier2_global}
+  - {name: Accenture Strategy, domain: www.accenture.com, group: tier2_global, start: "https://www.accenture.com/in-en/careers"}
+  - {name: Capgemini Invent, domain: www.capgemini.com, group: tier2_global, start: "https://www.capgemini.com/in-en/careers/"}
+  - {name: IBM Consulting, domain: www.ibm.com, group: tier2_global, start: "https://www.ibm.com/in-en/careers"}
+  - {name: Infosys Consulting, domain: www.infosys.com, group: tier2_global, start: "https://www.infosys.com/careers/"}
+  - {name: Corporate Value Associates, domain: www.cvagroup.com, group: tier2_global}
+  - {name: Capco, domain: www.capco.com, group: tier2_global}
+  - {name: Nomura Research Institute, domain: www.nri.com, group: tier2_global}
+  - {name: Analysys Mason, domain: www.analysysmason.com, group: tier2_global}
+  - {name: Ankura, domain: ankura.com, group: tier2_global}
+  - {name: Kaizen Institute, domain: www.kaizen.com, group: tier2_global}
+  - {name: EFESO Management Consultants, domain: www.efeso.com, group: tier2_global}
+  - {name: Sia Partners, domain: www.sia-partners.com, group: tier2_global}
+  - {name: Frost & Sullivan, domain: www.frost.com, group: tier2_global}
+  - {name: Everest Group, domain: www.everestgrp.com, group: tier2_global}
+  - {name: Gartner, domain: www.gartner.com, group: tier2_global}
+  - {name: ZS Associates, domain: www.zs.com, group: tier2_global}
+  - {name: Guidehouse, domain: guidehouse.com, group: tier2_global}
+  - {name: Huron Consulting, domain: www.huronconsultinggroup.com, group: tier2_global}
+  - {name: FTI Consulting, domain: www.fticonsulting.com, group: tier2_global}
+  - {name: Protiviti, domain: www.protiviti.com, group: tier2_global}
+  - {name: Kroll, domain: www.kroll.com, group: tier2_global}
+  - {name: ICF, domain: www.icf.com, group: tier2_global}
+  - {name: Dalberg, domain: dalberg.com, group: tier2_global}
+  - {name: Bridgespan Group, domain: www.bridgespan.org, group: tier2_global}
+  - {name: FSG, domain: www.fsg.org, group: tier2_global}
+  - {name: Marsh McLennan (Marsh), domain: www.marsh.com, group: tier2_global}
+  - {name: GEP, domain: www.gep.com, group: tier2_global}
+  - {name: Zinnov, domain: zinnov.com, group: tier2_global}
+  - {name: Synechron, domain: www.synechron.com, group: tier2_global}
+
+  # ---- Mid-tier / network firms (audit-advisory) ----
+  - {name: Grant Thornton Bharat, domain: www.grantthornton.in, group: big4}
+  - {name: BDO India, domain: www.bdo.in, group: big4}
+  - {name: RSM India, domain: www.rsmindia.in, group: big4}
+  - {name: Nexdigm, domain: www.nexdigm.com, group: big4}
+  - {name: Forvis Mazars, domain: www.forvismazars.com, group: big4}
+  - {name: Crowe, domain: www.crowe.com, group: big4}
+  - {name: Baker Tilly DHC, domain: www.bakertillydhc.in, group: big4}
+
+  # ---- India-based strategy & management consulting ----
+  - {name: Avalon Consulting, domain: www.consultavalon.com, group: india_strategy}
+  - {name: Technopak Advisors, domain: www.technopak.com, group: india_strategy}
+  - {name: Redseer Strategy Consultants, domain: redseer.com, group: india_strategy}
+  - {name: Praxis Global Alliance, domain: www.praxisga.com, group: india_strategy}
+  - {name: 1Lattice, domain: www.1lattice.com, group: india_strategy}
+  - {name: Kanvic, domain: www.kanvic.com, group: india_strategy}
+  - {name: Primus Partners, domain: www.primuspartners.in, group: india_strategy}
+  - {name: Wazir Advisors, domain: wazir.in, group: india_strategy}
+  - {name: Sathguru Management Consultants, domain: www.sathguru.com, group: india_strategy}
+  - {name: Samagra Governance, domain: www.samagragovernance.in, group: india_strategy}
+  - {name: Feedback Insights, domain: www.feedbackinsights.com, group: india_strategy}
+  - {name: Auctus Advisors, domain: www.auctusadvisors.in, group: india_strategy}
+  - {name: Vahura, domain: www.vahura.com, group: india_strategy}
+  - {name: Hexagon Capital Advisors, domain: www.hexagoncap.com, group: india_strategy}
+  - {name: Synergy Consulting, domain: www.synergyconsulting.in, group: india_strategy}
+  - {name: SBI Capital Markets, domain: www.sbicaps.com, group: india_strategy}
+
+  # ---- Analytics & decision-science consulting ----
+  - {name: Fractal Analytics, domain: fractal.ai, group: analytics_consulting}
+  - {name: Mu Sigma, domain: www.mu-sigma.com, group: analytics_consulting}
+  - {name: Tiger Analytics, domain: www.tigeranalytics.com, group: analytics_consulting}
+  - {name: LatentView Analytics, domain: www.latentview.com, group: analytics_consulting}
+  - {name: Course5 Intelligence, domain: www.course5i.com, group: analytics_consulting}
+  - {name: Evalueserve, domain: www.evalueserve.com, group: analytics_consulting}
+  - {name: MathCo, domain: mathco.com, group: analytics_consulting}
+  - {name: Affine, domain: affine.ai, group: analytics_consulting}
+  - {name: Gramener, domain: gramener.com, group: analytics_consulting}
+  - {name: Quantzig, domain: www.quantzig.com, group: analytics_consulting}
+  - {name: The Smart Cube, domain: www.thesmartcube.com, group: analytics_consulting}
+  - {name: Acuity Knowledge Partners, domain: www.acuitykp.com, group: analytics_consulting}
+  - {name: EXL, domain: www.exlservice.com, group: analytics_consulting}
+  - {name: WNS, domain: www.wns.com, group: analytics_consulting}
+  - {name: Genpact, domain: www.genpact.com, group: analytics_consulting}
+  - {name: Merkle, domain: www.merkle.com, group: analytics_consulting}
+  - {name: Sigmoid, domain: www.sigmoid.com, group: analytics_consulting}
+
+  # ---- Pharma / life-sciences consulting ----
+  - {name: Axtria, domain: www.axtria.com, group: pharma_consulting}
+  - {name: IQVIA, domain: www.iqvia.com, group: pharma_consulting}
+  - {name: Indegene, domain: www.indegene.com, group: pharma_consulting}
+  - {name: Trinity Life Sciences, domain: trinitylifesciences.com, group: pharma_consulting}
+  - {name: Beghou Consulting, domain: www.beghouconsulting.com, group: pharma_consulting}
+  - {name: Inizio (Putnam), domain: inizio.com, group: pharma_consulting}
+  - {name: Clarivate, domain: clarivate.com, group: pharma_consulting}
+  - {name: Chryselys, domain: www.chryselys.com, group: pharma_consulting}
+  - {name: Syneos Health, domain: www.syneoshealth.com, group: pharma_consulting}
+
+  # ---- Market research & research advisory ----
+  - {name: Kantar, domain: www.kantar.com, group: research_advisory}
+  - {name: NielsenIQ, domain: nielseniq.com, group: research_advisory}
+  - {name: Nielsen, domain: www.nielsen.com, group: research_advisory}
+  - {name: Ipsos, domain: www.ipsos.com, group: research_advisory}
+  - {name: Euromonitor International, domain: www.euromonitor.com, group: research_advisory}
+  - {name: Mintel, domain: www.mintel.com, group: research_advisory}
+  - {name: Aranca, domain: www.aranca.com, group: research_advisory}
+  - {name: Netscribes, domain: www.netscribes.com, group: research_advisory}
+  - {name: MarketsandMarkets, domain: www.marketsandmarkets.com, group: research_advisory}
+  - {name: Mordor Intelligence, domain: www.mordorintelligence.com, group: research_advisory}
+  - {name: IMARC Group, domain: www.imarcgroup.com, group: research_advisory}
+  - {name: Infiniti Research, domain: www.infinitiresearch.com, group: research_advisory}
+  - {name: Technavio, domain: www.technavio.com, group: research_advisory}
+  - {name: Hansa Research, domain: www.hansaresearch.com, group: research_advisory}
+  - {name: CRISIL, domain: www.crisil.com, group: research_advisory}
+  - {name: ICRA, domain: www.icra.in, group: research_advisory}
+  - {name: CareEdge, domain: www.careedge.in, group: research_advisory}
+  - {name: India Ratings, domain: www.indiaratings.co.in, group: research_advisory}
+  - {name: Moody's, domain: www.moodys.com, group: research_advisory}
+  - {name: S&P Global, domain: www.spglobal.com, group: research_advisory}
+  - {name: MSCI, domain: www.msci.com, group: research_advisory}
+  - {name: Morningstar, domain: www.morningstar.com, group: research_advisory}
+  - {name: Tracxn, domain: tracxn.com, group: research_advisory}
+
+  # ---- Technology & digital consulting (large India hiring) ----
+  - {name: Wipro Consulting, domain: www.wipro.com, group: tech_consulting}
+  - {name: TCS, domain: www.tcs.com, group: tech_consulting}
+  - {name: Cognizant, domain: www.cognizant.com, group: tech_consulting}
+  - {name: HCLTech, domain: www.hcltech.com, group: tech_consulting}
+  - {name: Tech Mahindra, domain: www.techmahindra.com, group: tech_consulting}
+  - {name: LTIMindtree, domain: www.ltimindtree.com, group: tech_consulting}
+  - {name: Mphasis, domain: www.mphasis.com, group: tech_consulting}
+  - {name: Publicis Sapient, domain: www.publicissapient.com, group: tech_consulting}
+  - {name: Thoughtworks, domain: www.thoughtworks.com, group: tech_consulting}
+  - {name: Globant, domain: www.globant.com, group: tech_consulting}
+  - {name: EPAM Systems, domain: www.epam.com, group: tech_consulting}
+  - {name: Nagarro, domain: www.nagarro.com, group: tech_consulting}
+  - {name: NTT DATA, domain: www.nttdata.com, group: tech_consulting}
+  - {name: DXC Technology, domain: dxc.com, group: tech_consulting}
+  - {name: Kyndryl, domain: www.kyndryl.com, group: tech_consulting}
+  - {name: Persistent Systems, domain: www.persistent.com, group: tech_consulting}
+  - {name: Zensar, domain: www.zensar.com, group: tech_consulting}
+  - {name: Hexaware, domain: hexaware.com, group: tech_consulting}
+  - {name: Birlasoft, domain: www.birlasoft.com, group: tech_consulting}
+  - {name: Coforge, domain: www.coforge.com, group: tech_consulting}
+  - {name: Mastek, domain: www.mastek.com, group: tech_consulting}
+  - {name: Virtusa, domain: www.virtusa.com, group: tech_consulting}
+  - {name: Sutherland, domain: www.sutherlandglobal.com, group: tech_consulting}
+
+  # ---- Economic, risk & forensic advisory ----
+  - {name: Aon, domain: www.aon.com, group: econ_risk_advisory}
+  - {name: WTW (Willis Towers Watson), domain: www.wtwco.com, group: econ_risk_advisory}
+  - {name: Control Risks, domain: www.controlrisks.com, group: econ_risk_advisory}
+
+  # ---- People / HR / leadership advisory ----
+  - {name: Mercer, domain: www.mercer.com, group: people_advisory}
+  - {name: Korn Ferry, domain: www.kornferry.com, group: people_advisory}
+  - {name: Egon Zehnder, domain: www.egonzehnder.com, group: people_advisory}
+  - {name: Spencer Stuart, domain: www.spencerstuart.com, group: people_advisory}
+  - {name: Heidrick & Struggles, domain: www.heidrick.com, group: people_advisory}
+  - {name: Russell Reynolds Associates, domain: www.russellreynolds.com, group: people_advisory}
+
+  # ---- Impact / development / public-sector consulting ----
+  - {name: IPE Global, domain: www.ipeglobal.com, group: impact_consulting}
+  - {name: Intellecap, domain: www.intellecap.com, group: impact_consulting}
+  - {name: Sattva Consulting, domain: www.sattva.co.in, group: impact_consulting}
+  - {name: Samhita Social Ventures, domain: www.samhita.org, group: impact_consulting}
+  - {name: Dasra, domain: www.dasra.org, group: impact_consulting}
+  - {name: MicroSave Consulting, domain: www.microsave.net, group: impact_consulting}
+  - {name: Athena Infonomics, domain: www.athenainfonomics.com, group: impact_consulting}
+  - {name: Sambodhi, domain: www.sambodhi.co.in, group: impact_consulting}
+  - {name: IDinsight, domain: www.idinsight.org, group: impact_consulting}
+  - {name: J-PAL South Asia, domain: www.povertyactionlab.org, group: impact_consulting}
+  - {name: Central Square Foundation, domain: www.centralsquarefoundation.org, group: impact_consulting}
+  - {name: PATH, domain: www.path.org, group: impact_consulting}
+  - {name: Oxford Policy Management, domain: www.opml.co.uk, group: impact_consulting}
+  - {name: Palladium, domain: thepalladiumgroup.com, group: impact_consulting}
+
+  # ---- Infrastructure, engineering & real-estate consulting ----
+  - {name: Mott MacDonald, domain: www.mottmac.com, group: infra_realestate}
+  - {name: AECOM, domain: aecom.com, group: infra_realestate}
+  - {name: Jacobs, domain: www.jacobs.com, group: infra_realestate}
+  - {name: Arcadis, domain: www.arcadis.com, group: infra_realestate}
+  - {name: WSP, domain: www.wsp.com, group: infra_realestate}
+  - {name: Ramboll, domain: www.ramboll.com, group: infra_realestate}
+  - {name: Egis, domain: www.egis-group.com, group: infra_realestate}
+  - {name: Feedback Infra, domain: www.feedbackinfra.com, group: infra_realestate}
+  - {name: Knight Frank India, domain: www.knightfrank.co.in, group: infra_realestate}
+  - {name: JLL India, domain: www.jll.co.in, group: infra_realestate}
+  - {name: CBRE India, domain: www.cbre.co.in, group: infra_realestate}
+  - {name: Colliers, domain: www.colliers.com, group: infra_realestate}
+  - {name: Cushman & Wakefield, domain: www.cushmanwakefield.com, group: infra_realestate}
+  - {name: Anarock, domain: www.anarock.com, group: infra_realestate}
+  - {name: Tractebel, domain: tractebel-engie.com, group: infra_realestate}
+
+  # ---- Finance / transaction advisory boutiques ----
+  - {name: Avendus Capital, domain: www.avendus.com, group: finance_advisory}
+  - {name: Ambit, domain: www.ambit.co, group: finance_advisory}
+  - {name: Equirus, domain: www.equirus.com, group: finance_advisory}
+  - {name: o3 Capital, domain: www.o3capital.com, group: finance_advisory}
+  - {name: Lincoln International, domain: www.lincolninternational.com, group: finance_advisory}
+  - {name: Houlihan Lokey, domain: hl.com, group: finance_advisory}
+  - {name: Rothschild & Co, domain: www.rothschildandco.com, group: finance_advisory}
+  - {name: Lazard, domain: www.lazard.com, group: finance_advisory}
+  - {name: Evercore, domain: www.evercore.com, group: finance_advisory}
+
+  # ---- More firms with Indian operations (several are IIT campus recruiters) ----
+  - {name: Accordion, domain: www.accordion.com, group: tier2_global}
+  - {name: BearingPoint, domain: www.bearingpoint.com, group: tier2_global}
+  - {name: TresVista, domain: www.tresvista.com, group: finance_advisory}
+  - {name: ProcDNA, domain: www.procdna.com, group: pharma_consulting}
+  - {name: Bristlecone, domain: www.bristlecone.com, group: tech_consulting}
+  - {name: Global Health Strategies, domain: www.globalhealthstrategies.com, group: impact_consulting}
+  - {name: Catalyst Management Services, domain: www.cms-india.org, group: impact_consulting}
+  - {name: The Nudge Institute, domain: www.thenudge.org, group: impact_consulting}
+  - {name: Forrester, domain: www.forrester.com, group: research_advisory}
+  - {name: IDC, domain: www.idc.com, group: research_advisory}
+  - {name: Counterpoint Research, domain: www.counterpointresearch.com, group: research_advisory}
+  - {name: Wood Mackenzie, domain: www.woodmac.com, group: research_advisory}
+  - {name: Verisk, domain: www.verisk.com, group: research_advisory}
+  - {name: Dun & Bradstreet India, domain: www.dnb.co.in, group: research_advisory}
+  - {name: Happiest Minds, domain: www.happiestminds.com, group: tech_consulting}
+  - {name: L&T Technology Services, domain: www.ltts.com, group: tech_consulting}
+  - {name: Cyient, domain: www.cyient.com, group: tech_consulting}
+  - {name: Tata Elxsi, domain: www.tataelxsi.com, group: tech_consulting}
+  - {name: JM Financial, domain: www.jmfl.com, group: finance_advisory}
+  - {name: Spark Capital, domain: www.sparkcapital.in, group: finance_advisory}
+  - {name: Gallagher, domain: www.ajg.com, group: econ_risk_advisory}
+  - {name: DDI (Development Dimensions International), domain: www.ddiworld.com, group: people_advisory}
+  - {name: Black & Veatch, domain: www.bv.com, group: infra_realestate}
+  - {name: Tata Consulting Engineers, domain: www.tce.co.in, group: infra_realestate}
+  - {name: RITES, domain: www.rites.com, group: infra_realestate}
+  - {name: WAPCOS, domain: www.wapcos.co.in, group: infra_realestate}

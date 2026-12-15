@@ -5,11 +5,12 @@ import difflib
 import hashlib
 import logging
 import re
+from concurrent.futures import ThreadPoolExecutor
 
+import httpx
 from bs4 import BeautifulSoup
 
 from .. import db as dbm
-from ..http import get_client
 from ..models import WatcherEvent, utcnow
 
 log = logging.getLogger(__name__)
@@ -61,29 +62,63 @@ def diff_summary(old: str, new: str, max_lines: int = 6) -> str:
     return head + ("\n" + "\n".join(bits) if bits else "")
 
 
+# A page change becomes an event only if a changed line mentions hiring. Corporate careers
+# pages churn constantly (rotating stories, job counts); without this, 140 watched pages would
+# mean dozens of meaningless alerts per run.
+HIRING = re.compile(
+    r"\binterns?(hips?)?\b|\bstudents?\b|\bcampus\b|\bgraduates?\b|early[- ]careers?|"
+    r"\bsummer\b|\bapply\b|\bapplications?\b|\bdeadline|\bopen(s|ed|ing)?\b|"
+    r"\brecruit|\bhiring\b|\bfreshers?\b|\b20(27|28)\b|\bassociate\b|\banalyst\b|"
+    r"\bprogram(me)?s?\b|\bvacanc", re.IGNORECASE)
+WORKERS = 10          # different hosts, so parallel fetches stay polite per host
+TIMEOUT = 15          # seconds; no retries: a refusal or a slow page is just reported
+
+
+def relevant_change(old: str, new: str) -> bool:
+    for ln in difflib.unified_diff(old.splitlines(), new.splitlines(), lineterm="", n=0):
+        if ln[:1] in "+-" and not ln.startswith(("+++", "---")) and HIRING.search(ln):
+            return True
+    return False
+
+
+def _fetch(client: httpx.Client, url: str) -> tuple[str | None, str | None]:
+    try:
+        r = client.get(url)
+        r.raise_for_status()
+        return r.text, None
+    except Exception as e:  # one dead page never stops the others
+        return None, f"{type(e).__name__}: {e}"[:200]
+
+
 def check(cfg, conn, persist: bool = True) -> tuple[list[WatcherEvent], dict]:
-    """Returns (events, errors). First sighting of a page is a baseline, not an event."""
-    client = get_client(cfg.http)
+    """Returns (events, errors). First sighting of a page is a baseline, not an event.
+    Pages are fetched in parallel; all database work stays on this thread."""
     events: list[WatcherEvent] = []
     errors: dict[str, str] = {}
-    for w in cfg.watchers:
-        try:
-            r = client.get(w.url, headers=WATCHER_HEADERS)
-            r.raise_for_status()
-        except Exception as e:  # one dead page never stops the others
-            errors[w.label] = f"{type(e).__name__}: {e}"[:200]
-            log.warning("watcher %s failed: %s", w.label, e)
+    specs = list(cfg.watchers)
+    with httpx.Client(headers=WATCHER_HEADERS, timeout=TIMEOUT, follow_redirects=True) as c,             ThreadPoolExecutor(WORKERS) as ex:
+        fetched = list(ex.map(lambda w: _fetch(c, w.url), specs))
+    silent = 0
+    for w, (html, err) in zip(specs, fetched, strict=True):
+        if err:
+            errors[w.label] = err
+            log.warning("watcher %s failed: %s", w.label, err)
             continue
-        text = normalize_text(r.text)
+        text = normalize_text(html)
         h = content_hash(text)
         prev = dbm.get_watcher(conn, w.url)
         if prev and prev["content_hash"] != h:
-            events.append(WatcherEvent(url=w.url, label=w.label, content_hash=h,
-                                       changed_at=utcnow(),
-                                       diff_summary=diff_summary(prev["content_text"] or "",
-                                                                 text)))
+            old = prev["content_text"] or ""
+            if relevant_change(old, text):
+                events.append(WatcherEvent(url=w.url, label=w.label, content_hash=h,
+                                           changed_at=utcnow(),
+                                           diff_summary=diff_summary(old, text)))
+            else:
+                silent += 1
         if persist:
             dbm.set_watcher(conn, w.url, h, text)
     if persist:
         conn.commit()
+    log.info("watchers: %d pages, %d events, %d non-hiring changes ignored, %d failed",
+             len(specs), len(events), silent, len(errors))
     return events, errors

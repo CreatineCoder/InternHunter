@@ -122,8 +122,10 @@ def run(cfg: Config, dry_run: bool = False, only: str | None = None,
         try:
             events, werr = watchers_mod.check(cfg, conn, persist=True)
             counts["watcher_events"] = len(events)
-            for label, msg in werr.items():
-                errors[f"watcher:{label}"] = msg
+            if werr:  # one summary line, not one error per dead page
+                counts["watcher_failed"] = len(werr)
+                errors["watchers"] = (f"{len(werr)}/{len(cfg.watchers)} pages failed: "
+                                      + ", ".join(sorted(werr)))[:500]
         except Exception as e:
             errors["watchers"] = f"{type(e).__name__}: {e}"[:300]
 

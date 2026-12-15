@@ -23,7 +23,7 @@ collect (unstop · yc · linkedin guest · ATS boards · internshala · gmail al
 | LinkedIn | logged-out guest endpoint only | one query per role family, plus an "under 10 applicants" (`f_EA`) pass |
 | Internshala | category listing pages | robots.txt-compliant |
 | Gmail alerts | Gmail API, read-only | your LinkedIn / Naukri / Foundit / Instahyre alert emails |
-| Watchers | change detection on consulting careers pages | never scored; reported as events |
+| Watchers | change detection on ~140 consulting careers pages | never scored; alerts only on hiring-related changes |
 
 **The discovery loop:** every apply URL seen anywhere is scanned for an ATS board. One
 LinkedIn posting that links to `boards.greenhouse.io/acme` adds Acme's whole board, including
@@ -135,8 +135,14 @@ All tuning lives in `config/`. No code changes are needed.
   recency, team-size band.
 - `sources.yaml`: per-source enable flags, query terms, page caps, per-host rate limits, ATS
   tier intervals, and the dedupe fuzzy threshold (88).
-- `watchers.yaml`: consulting pages to watch. The comment at the top lists firms whose sites
-  refuse automated requests. Check those by hand; tier-2 deadlines cluster in January.
+- `consulting_firms.yaml`: ~215 consulting firms with India presence (MBB, Big 4, tier-2
+  strategy, specialists, India-based, analytics, pharma, research, impact, infra, finance).
+  After editing it, run `python scripts/discover_watchers.py`: it finds each firm's careers /
+  students page (honest bot UA, robots.txt respected) and regenerates `watchers.yaml`.
+- `watchers.yaml` (generated): the pages watched. The comment at the top lists the firms
+  that refuse automated requests or have JavaScript-only careers portals. Check those by
+  hand; tier-2 deadlines cluster in December-January. A page change only alerts you when the
+  changed lines mention hiring (internship, students, campus, apply, deadline, ...).
 - `seeds/ats_slugs.yaml`: regenerate with `python scripts/build_seed.py` (public
   SimplifyJobs lists on GitHub).
 
